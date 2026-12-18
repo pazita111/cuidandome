@@ -1,0 +1,10 @@
+CUIDÁNDOME - paquete instalable
+
+1. Entra a https://app.netlify.com/drop
+2. Arrastra esta carpeta (o el archivo .zip) a la pantalla.
+3. Netlify te da un link. Ese link es tu app.
+4. Para instalarla en el celular:
+   - Android (Chrome): menú de los 3 puntitos > "Instalar app" o "Agregar a pantalla de inicio".
+   - iPhone (Safari): botón Compartir > "Agregar a inicio".
+
+Para actualizar la app más adelante, vuelve a subir la carpeta con los cambios.

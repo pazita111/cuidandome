@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="color-scheme" content="light">
+    <title>Cuidándome — Tu guía de alimentación suave</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+    <!-- Google Fonts: Inter & Plus Jakarta Sans para un estilo cálido y amigable -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: {
+                            light: '#FAF5EE',
+                            base: '#F3E9DC',
+                            beige: '#EDE0D1',
+                        },
+                        coffee: {
+                            light: '#C49A6C',
+                            base: '#6F4E37',
+                            dark: '#4E3629',
+                        },
+                        semaforo: {
+                            verdeBg: '#E6F4EA',
+                            verdeText: '#2D6A4F',
+                            verdeDot: '#40916C',
+                            amarilloBg: '#FEF7E0',
+                            amarilloText: '#9A6700',
+                            amarilloDot: '#E9C46A',
+                            rojoBg: '#FCE8E6',
+                            rojoText: '#9E2A2B',
+                            rojoDot: '#E76F51',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #FAF5EE;
+            color: #4E3629;
+            -webkit-tap-highlight-color: transparent;
+        }
+        /* Scrollbar sutil y cálido */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F3E9DC;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #C49A6C;
+            border-radius: 9999px;
+        }
+        .tab-active {
+            color: #4E3629;
+        }
+        .tab-active .tab-icon-wrap {
+            background-color: #EDE0D1;
+            transform: translateY(-2px);
+        }
+        .pb-safe { padding-bottom: env(safe-area-inset-bottom, 0px); }
+        header { padding-top: max(1rem, env(safe-area-inset-top, 0px)); }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+
+    <meta name="theme-color" content="#6F4E37">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Cuidándome">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link rel="icon" type="image/png" href="icon-192.png">
+</head>
+<body class="font-sans antialiased min-h-screen flex flex-col">
+
+    <!-- Contenedor Principal (Estilo App Móvil centrada en desktop o adaptable) -->
+    <div class="w-full max-w-4xl mx-auto flex-1 flex flex-col pb-28 md:pb-12">
+
+        <!-- Header Superior Cálido -->
+        <header class="sticky top-0 z-30 bg-[#FAF5EE]/90 backdrop-blur-md border-b border-[#EDE0D1] px-4 sm:px-6 py-4">
+            <div class="flex items-center justify-between gap-4">
+                <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-2xl bg-[#6F4E37] text-[#FAF5EE] flex items-center justify-center shadow-sm">
+                        <i data-lucide="heart" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h1 class="font-display font-bold text-xl sm:text-2xl text-[#4E3629] leading-tight">Cuidándome</h1>
+                        <p class="text-xs sm:text-sm text-[#6F4E37]/80 font-medium">Comer rico y cuidar tu estómago, sin complicarte</p>
+                    </div>
+                </div>
+
+                <!-- Navegación Desktop -->
+                <nav class="hidden md:flex items-center gap-2 bg-[#F3E9DC] p-1.5 rounded-2xl">
+                    <button onclick="switchTab('inicio')" data-nav="inicio" class="desktop-nav-btn px-4 py-2 rounded-xl text-sm font-semibold transition-all flex items-center gap-2 bg-[#FFFFFF] text-[#4E3629] shadow-sm">
+                        <i data-lucide="home" class="w-4 h-4"></i> Inicio
+                    </button>
+                    <button onclick="switchTab('catalogo')" data-nav="catalogo" class="desktop-nav-btn px-4 py-2 rounded-xl text-sm font-semibold transition-all flex items-center gap-2 text-[#6F4E37] hover:bg-[#EDE0D1]/60">
+                        <i data-lucide="utensils" class="w-4 h-4"></i> Catálogo
+                    </button>
+                    <button onclick="switchTab('semaforo')" data-nav="semaforo" class="desktop-nav-btn px-4 py-2 rounded-xl text-sm font-semibold transition-all flex items-center gap-2 text-[#6F4E37] hover:bg-[#EDE0D1]/60">
+                        <i data-lucide="shield-alert" class="w-4 h-4"></i> Semáforo
+                    </button>
+                    <button onclick="switchTab('guia')" data-nav="guia" class="desktop-nav-btn px-4 py-2 rounded-xl text-sm font-semibold transition-all flex items-center gap-2 text-[#6F4E37] hover:bg-[#EDE0D1]/60">
+                        <i data-lucide="moon" class="w-4 h-4"></i> Guía
+                    </button>
+                </nav>
+            </div>
+        </header>
+
+        <!-- Contenido de las Vistas -->
+        <main class="px-4 sm:px-6 pt-5 flex-1">
+
+            <!-- ================= VISTA 1: INICIO ================= -->
+            <section id="view-inicio" class="space-y-6">
+                <!-- Banner de Bienvenida -->
+                <div class="bg-[#6F4E37] text-[#FAF5EE] rounded-3xl p-6 sm:p-8 shadow-md relative overflow-hidden">
+                    <div class="absolute -right-8 -top-8 w-36 h-36 bg-[#C49A6C]/25 rounded-full blur-2xl"></div>
+                    <div class="absolute -left-6 -bottom-10 w-32 h-32 bg-[#4E3629]/40 rounded-full blur-xl"></div>
+                    <div class="relative z-10 max-w-xl">
+                        <span class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider bg-[#4E3629]/60 text-[#F3E9DC] px-3 py-1 rounded-full mb-3">
+                            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Platos suaves y sin complicaciones
+                        </span>
+                        <h2 class="font-display text-2xl sm:text-3xl font-bold mb-2 leading-snug">¿Qué comemos hoy para cuidarte?</h2>
+                        <p class="text-[#F3E9DC]/90 text-sm sm:text-base mb-5">
+                            Platos completos, calentitos y suaves. Sin registros ni listas complicadas, solo ideas ricas para que te sientas bien.
+                        </p>
+                        <div class="flex flex-wrap gap-3">
+                            <button onclick="openRandomCompleteDish()" class="bg-[#C49A6C] hover:bg-[#b58b5d] active:scale-95 text-[#FFFFFF] font-semibold px-5 py-3 rounded-2xl shadow-sm transition-all flex items-center gap-2 text-sm sm:text-base">
+                                <i data-lucide="dices" class="w-5 h-5"></i> Sorpréndeme con un plato completo
+                            </button>
+                            <button onclick="switchTab('semaforo')" class="bg-[#FAF5EE]/15 hover:bg-[#FAF5EE]/25 active:scale-95 text-[#FAF5EE] font-semibold px-4 py-3 rounded-2xl transition-all flex items-center gap-2 text-sm sm:text-base border border-[#FAF5EE]/25">
+                                <i data-lucide="search" class="w-4 h-4"></i> Consultar Semáforo
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Menú Sugerido del Día -->
+                <div class="space-y-4">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div>
+                            <h3 class="font-display font-bold text-lg sm:text-xl text-[#4E3629]">Idea rápida para hoy</h3>
+                            <p class="text-xs sm:text-sm text-[#6F4E37]/80">Un combo completo de desayuno, almuerzo, merienda y cena.</p>
+                        </div>
+                        <button onclick="generateDailyMenu()" class="self-start sm:self-auto bg-[#EDE0D1] hover:bg-[#e3d2bf] active:scale-95 text-[#4E3629] font-semibold text-sm px-4 py-2.5 rounded-2xl transition-all flex items-center gap-2">
+                            <i data-lucide="refresh-cw" class="w-4 h-4"></i> Generar otro menú del día
+                        </button>
+                    </div>
+
+                    <div id="daily-menu-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <!-- Renderizado dinámicamente -->
+                    </div>
+                </div>
+
+                <!-- Acceso directo visual al Semáforo -->
+                <div class="bg-[#F3E9DC] rounded-3xl p-5 sm:p-6 border border-[#EDE0D1]">
+                    <div class="flex items-center justify-between mb-4">
+                        <div>
+                            <h3 class="font-display font-bold text-lg text-[#4E3629]">Semáforo de alimentos</h3>
+                            <p class="text-xs sm:text-sm text-[#6F4E37]/80">Toca un color para chequear rápido antes de comer.</p>
+                        </div>
+                        <i data-lucide="chevron-right" class="w-5 h-5 text-[#6F4E37]"></i>
+                    </div>
+                    <div class="grid grid-cols-3 gap-3">
+                        <button onclick="jumpToSemaforo('verde')" class="bg-[#E6F4EA] hover:opacity-90 active:scale-95 transition-all p-3.5 rounded-2xl text-left border border-[#40916C]/20">
+                            <div class="w-3.5 h-3.5 rounded-full bg-[#40916C] mb-2"></div>
+                            <p class="font-bold text-sm text-[#2D6A4F]">Seguros</p>
+                            <p class="text-[11px] text-[#2D6A4F]/80">Amigables</p>
+                        </button>
+                        <button onclick="jumpToSemaforo('amarillo')" class="bg-[#FEF7E0] hover:opacity-90 active:scale-95 transition-all p-3.5 rounded-2xl text-left border border-[#E9C46A]/40">
+                            <div class="w-3.5 h-3.5 rounded-full bg-[#E9C46A] mb-2"></div>
+                            <p class="font-bold text-sm text-[#9A6700]">Con cuidado</p>
+                            <p class="text-[11px] text-[#9A6700]/80">Poca porción</p>
+                        </button>
+                        <button onclick="jumpToSemaforo('rojo')" class="bg-[#FCE8E6] hover:opacity-90 active:scale-95 transition-all p-3.5 rounded-2xl text-left border border-[#E76F51]/25">
+                            <div class="w-3.5 h-3.5 rounded-full bg-[#E76F51] mb-2"></div>
+                            <p class="font-bold text-sm text-[#9E2A2B]">Evitar</p>
+                            <p class="text-[11px] text-[#9E2A2B]/80">Urgente</p>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= VISTA 2: CATÁLOGO ================= -->
+            <section id="view-catalogo" class="hidden space-y-5">
+                <div class="space-y-1">
+                    <h2 class="font-display font-bold text-2xl text-[#4E3629]">Catálogo de Comidas</h2>
+                    <p class="text-sm text-[#6F4E37]/80">Todos los almuerzos y cenas son platos completos con carne magra o pollo + acompañamiento.</p>
+                </div>
+
+                <!-- Buscador -->
+                <div class="relative">
+                    <i data-lucide="search" class="w-5 h-5 text-[#C49A6C] absolute left-4 top-1/2 -translate-y-1/2"></i>
+                    <input type="text" id="catalog-search" oninput="renderCatalog()" placeholder="Buscar pollo, arroz, puré, tostadas..."
+                        class="w-full bg-[#FFFFFF] border border-[#EDE0D1] focus:border-[#C49A6C] focus:outline-none rounded-2xl pl-12 pr-4 py-3.5 text-sm text-[#4E3629] placeholder-[#6F4E37]/50 shadow-sm transition-colors">
+                </div>
+
+                <!-- Filtros por momento del día -->
+                <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+                    <button onclick="setCatalogFilter('Todos')" data-cat="Todos" class="cat-filter-btn whitespace-nowrap px-4 py-2 rounded-full text-sm font-semibold bg-[#6F4E37] text-[#FAF5EE] shadow-sm transition-all">Todos</button>
+                    <button onclick="setCatalogFilter('Desayuno')" data-cat="Desayuno" class="cat-filter-btn whitespace-nowrap px-4 py-2 rounded-full text-sm font-semibold bg-[#EDE0D1] text-[#4E3629] hover:bg-[#e3d2bf] transition-all">Desayunos</button>
+                    <button onclick="setCatalogFilter('Almuerzo')" data-cat="Almuerzo" class="cat-filter-btn whitespace-nowrap px-4 py-2 rounded-full text-sm font-semibold bg-[#EDE0D1] text-[#4E3629] hover:bg-[#e3d2bf] transition-all">Almuerzos</button>
+                    <button onclick="setCatalogFilter('Merienda')" data-cat="Merienda" class="cat-filter-btn whitespace-nowrap px-4 py-2 rounded-full text-sm font-semibold bg-[#EDE0D1] text-[#4E3629] hover:bg-[#e3d2bf] transition-all">Meriendas</button>
+                    <button onclick="setCatalogFilter('Cena')" data-cat="Cena" class="cat-filter-btn whitespace-nowrap px-4 py-2 rounded-full text-sm font-semibold bg-[#EDE0D1] text-[#4E3629] hover:bg-[#e3d2bf] transition-all">Cenas</button>
+                </div>
+
+                <!-- Grid de Comidas -->
+                <div id="catalog-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <!-- Renderizado dinámicamente -->
+                </div>
+            </section>
+
+            <!-- ================= VISTA 3: SEMÁFORO ================= -->
+            <section id="view-semaforo" class="hidden space-y-5">
+                <div class="space-y-1">
+                    <h2 class="font-display font-bold text-2xl text-[#4E3629]">Semáforo de Alimentos</h2>
+                    <p class="text-sm text-[#6F4E37]/80">Chequeo urgente para evitar cosas ácidas, picantes, grasosas o que inflamen.</p>
+                </div>
+
+                <!-- Buscador Semáforo -->
+                <div class="relative">
+                    <i data-lucide="search" class="w-5 h-5 text-[#C49A6C] absolute left-4 top-1/2 -translate-y-1/2"></i>
+                    <input type="text" id="semaforo-search" oninput="renderSemaforo()" placeholder="Escribí un alimento (ej. mortadela, arroz, ananá, pollo)..."
+                        class="w-full bg-[#FFFFFF] border border-[#EDE0D1] focus:border-[#C49A6C] focus:outline-none rounded-2xl pl-12 pr-4 py-3.5 text-sm text-[#4E3629] placeholder-[#6F4E37]/50 shadow-sm transition-colors">
+                </div>
+
+                <!-- 3 Botones grandes de filtro -->
+                <div class="grid grid-cols-3 gap-2.5 sm:gap-4">
+                    <button onclick="setSemaforoFilter('verde')" data-sem="verde" class="sem-btn p-3 sm:p-4 rounded-2xl border-2 border-transparent bg-[#E6F4EA] text-[#2D6A4F] font-bold text-xs sm:text-sm flex flex-col items-center gap-1.5 shadow-sm transition-all">
+                        <span class="w-4 h-4 rounded-full bg-[#40916C] shadow-inner"></span>
+                        <span>Verde</span>
+                        <span class="text-[11px] font-medium opacity-80">Seguros</span>
+                    </button>
+                    <button onclick="setSemaforoFilter('amarillo')" data-sem="amarillo" class="sem-btn p-3 sm:p-4 rounded-2xl border-2 border-transparent bg-[#FEF7E0] text-[#9A6700] font-bold text-xs sm:text-sm flex flex-col items-center gap-1.5 shadow-sm transition-all">
+                        <span class="w-4 h-4 rounded-full bg-[#E9C46A] shadow-inner"></span>
+                        <span>Amarillo</span>
+                        <span class="text-[11px] font-medium opacity-80">Con cuidado</span>
+                    </button>
+                    <button onclick="setSemaforoFilter('rojo')" data-sem="rojo" class="sem-btn p-3 sm:p-4 rounded-2xl border-2 border-transparent bg-[#FCE8E6] text-[#9E2A2B] font-bold text-xs sm:text-sm flex flex-col items-center gap-1.5 shadow-sm transition-all">
+                        <span class="w-4 h-4 rounded-full bg-[#E76F51] shadow-inner"></span>
+                        <span>Rojo</span>
+                        <span class="text-[11px] font-medium opacity-80">Evitar</span>
+                    </button>
+                </div>
+
+                <div class="flex items-center justify-between">
+                    <span id="semaforo-count" class="text-xs font-semibold text-[#6F4E37]/80"></span>
+                    <button onclick="setSemaforoFilter('todos')" id="semaforo-reset-btn" class="text-xs font-semibold text-[#6F4E37] underline hidden">Ver los 3 colores</button>
+                </div>
+
+                <!-- Lista de Alimentos -->
+                <div id="semaforo-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <!-- Renderizado dinámicamente -->
+                </div>
+            </section>
+
+            <!-- ================= VISTA 4: GUÍA RÁPIDA ================= -->
+            <section id="view-guia" class="hidden space-y-5">
+                <div class="space-y-1">
+                    <h2 class="font-display font-bold text-2xl text-[#4E3629]">Guía de Cuidado Nocturno</h2>
+                    <p class="text-sm text-[#6F4E37]/80">Reglas simples y realistas para dormir sin acidez ni la panza tensa.</p>
+                </div>
+
+                <div class="grid grid-cols-1 gap-4">
+                    <!-- Tarjeta 1: Hinchazón -->
+                    <div class="bg-[#FFFFFF] rounded-3xl p-5 sm:p-6 border border-[#EDE0D1] shadow-sm">
+                        <div class="flex items-center gap-3 mb-3">
+                            <div class="w-10 h-10 rounded-2xl bg-[#F3E9DC] text-[#6F4E37] flex items-center justify-center">
+                                <i data-lucide="wind" class="w-5 h-5"></i>
+                            </div>
+                            <h3 class="font-display font-bold text-lg text-[#4E3629]">Cómo bajar la hinchazón y los gases</h3>
+                        </div>
+                        <ul class="space-y-2.5 text-sm text-[#4E3629]/90 leading-relaxed">
+                            <li class="flex items-start gap-2.5">
+                                <span class="w-1.5 h-1.5 rounded-full bg-[#C49A6C] mt-2 shrink-0"></span>
+                                <span><strong>Comé despacio y masticá bien:</strong> tragar aire apurada es la causa número uno de la panza tensa después de comer.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="w-1.5 h-1.5 rounded-full bg-[#C49A6C] mt-2 shrink-0"></span>
+                                <span><strong>Porciones moderadas:</strong> mejor un plato completo normal y una merienda suave, que un atracón grande de noche.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="w-1.5 h-1.5 rounded-full bg-[#C49A6C] mt-2 shrink-0"></span>
+                                <span><strong>Cero bebidas con gas con la comida:</strong> el agua sin gas o un té tibio después ayudan muchísimo más.</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Tarjeta 2: Acidez Nocturna -->
+                    <div class="bg-[#FFFFFF] rounded-3xl p-5 sm:p-6 border border-[#EDE0D1] shadow-sm">
+                        <div class="flex items-center gap-3 mb-3">
+                            <div class="w-10 h-10 rounded-2xl bg-[#F3E9DC] text-[#6F4E37] flex items-center justify-center">
+                                <i data-lucide="moon" class="w-5 h-5"></i>
+                            </div>
+                            <h3 class="font-display font-bold text-lg text-[#4E3629]">Para evitar la acidez nocturna</h3>
+                        </div>
+                        <ul class="space-y-2.5 text-sm text-[#4E3629]/90 leading-relaxed">
+                            <li class="flex items-start gap-2.5">
+                                <span class="w-1.5 h-1.5 rounded-full bg-[#C49A6C] mt-2 shrink-0"></span>
+                                <span><strong>Dejá pasar al menos 2 horas</strong> entre la cena y acostarte (o si te acostás, que sea semi-incorporada).</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="w-1.5 h-1.5 rounded-full bg-[#C49A6C] mt-2 shrink-0"></span>
+                                <span><strong>Elevá un poquito la almohada:</strong> ayuda a que el ácido no suba mientras dormís.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="w-1.5 h-1.5 rounded-full bg-[#C49A6C] mt-2 shrink-0"></span>
+                                <span><strong>No mezcles grasa + ácido de noche:</strong> fiambres o frituras con cítricos/ananá o salsa de tomate son la fórmula del dolor.</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Tarjeta 3: Regla del Plato Completo -->
+                    <div class="bg-[#EDE0D1] rounded-3xl p-5 sm:p-6 border border-[#C49A6C]/30">
+                        <div class="flex items-center gap-3 mb-3">
+                            <div class="w-10 h-10 rounded-2xl bg-[#6F4E37] text-[#FAF5EE] flex items-center justify-center">
+                                <i data-lucide="layout-grid" class="w-5 h-5"></i>
+                            </div>
+                            <h3 class="font-display font-bold text-lg text-[#4E3629]">La regla del plato completo suave</h3>
+                        </div>
+                        <p class="text-sm text-[#4E3629]/90 mb-4">
+                            Para que el plato se vea lindo, completo y te deje llena sin pesadez, armalo siempre con esta dupla:
+                        </p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+                            <div class="bg-[#FAF5EE] p-4 rounded-2xl">
+                                <p class="font-bold text-[#6F4E37] mb-1">1. Proteína magra</p>
+                                <p class="text-[#4E3629]/85">Pollo sin piel, carne vacuna magra o huevo cocido/revuelto suave.</p>
+                            </div>
+                            <div class="bg-[#FAF5EE] p-4 rounded-2xl">
+                                <p class="font-bold text-[#6F4E37] mb-1">2. Acompañamiento blanco</p>
+                                <p class="text-[#4E3629]/85">Arroz blanco, fideos finos, puré de papa al agua, papa hervida o pan tostado (+ zanahoria cocida si querés color).</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Nota de cuidado médico amigable -->
+                    <div class="bg-[#F3E9DC] rounded-3xl p-5 border border-[#EDE0D1] flex items-start gap-3">
+                        <i data-lucide="heart-handshake" class="w-5 h-5 text-[#6F4E37] shrink-0 mt-0.5"></i>
+                        <p class="text-xs sm:text-sm text-[#4E3629]/85 leading-relaxed">
+                            <strong>Recordatorio cariñoso:</strong> esta app te acompaña a elegir comidas más gentiles con tu estómago, pero no reemplaza a tu médico. Si seguís viendo moco en las heces con frecuencia, dolor en la espalda baja o hinchazón muy tensa, conviene llevarlo a un control con gastroenterología para revisar que todo esté bien.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- Apoyo (Ko-fi) y aviso de salud, visibles en todas las pestañas -->
+            <div class="mt-8 space-y-4">
+                <div class="bg-[#EDE0D1] rounded-3xl p-5 sm:p-6 border border-[#C49A6C]/30 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div class="flex items-start gap-3">
+                        <div class="w-10 h-10 rounded-2xl bg-[#6F4E37] text-[#FAF5EE] flex items-center justify-center shrink-0">
+                            <i data-lucide="coffee" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-display font-bold text-base text-[#4E3629]">Esta guía es gratis y sin anuncios</h3>
+                            <p class="text-xs sm:text-sm text-[#4E3629]/85 leading-relaxed">La hice con cariño porque me ayudó a mí. Si a ti también te sirve y quieres apoyarla, puedes invitarme un cafecito. Es totalmente opcional.</p>
+                        </div>
+                    </div>
+                    <a href="https://ko-fi.com/whosaka" target="_blank" rel="noopener noreferrer" class="self-start sm:self-auto shrink-0 bg-[#6F4E37] hover:bg-[#5d402c] active:scale-95 text-[#FAF5EE] font-semibold text-sm px-5 py-3 rounded-2xl shadow-sm transition-all flex items-center gap-2">
+                        <i data-lucide="heart" class="w-4 h-4"></i> Invítame un cafecito
+                    </a>
+                </div>
+                <p class="text-[11px] sm:text-xs text-center text-[#6F4E37]/70 leading-relaxed px-2">
+                    Guía informativa. No reemplaza a tu médico o nutricionista. Cada cuerpo es distinto: consulta tus dudas con un profesional.
+                </p>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Navegación Inferior Fija (Estilo App Móvil) -->
+    <nav class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#FFFFFF]/95 backdrop-blur-md border-t border-[#EDE0D1] px-2 pt-2 pb-safe shadow-[0_-4px_20px_rgba(78,54,41,0.06)]">
+        <div class="grid grid-cols-4 max-w-md mx-auto pb-1">
+            <button onclick="switchTab('inicio')" data-mob-nav="inicio" class="mob-nav-btn tab-active flex flex-col items-center justify-center py-1 text-[#6F4E37] transition-all">
+                <div class="tab-icon-wrap w-11 h-8 rounded-full flex items-center justify-center transition-all mb-0.5">
+                    <i data-lucide="home" class="w-5 h-5"></i>
+                </div>
+                <span class="text-[11px] font-semibold">Inicio</span>
+            </button>
+            <button onclick="switchTab('catalogo')" data-mob-nav="catalogo" class="mob-nav-btn flex flex-col items-center justify-center py-1 text-[#6F4E37]/70 transition-all">
+                <div class="tab-icon-wrap w-11 h-8 rounded-full flex items-center justify-center transition-all mb-0.5">
+                    <i data-lucide="utensils" class="w-5 h-5"></i>
+                </div>
+                <span class="text-[11px] font-semibold">Catálogo</span>
+            </button>
+            <button onclick="switchTab('semaforo')" data-mob-nav="semaforo" class="mob-nav-btn flex flex-col items-center justify-center py-1 text-[#6F4E37]/70 transition-all">
+                <div class="tab-icon-wrap w-11 h-8 rounded-full flex items-center justify-center transition-all mb-0.5">
+                    <i data-lucide="shield-alert" class="w-5 h-5"></i>
+                </div>
+                <span class="text-[11px] font-semibold">Semáforo</span>
+            </button>
+            <button onclick="switchTab('guia')" data-mob-nav="guia" class="mob-nav-btn flex flex-col items-center justify-center py-1 text-[#6F4E37]/70 transition-all">
+                <div class="tab-icon-wrap w-11 h-8 rounded-full flex items-center justify-center transition-all mb-0.5">
+                    <i data-lucide="moon" class="w-5 h-5"></i>
+                </div>
+                <span class="text-[11px] font-semibold">Guía</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Modal de Detalle de Comida -->
+    <div id="meal-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center p-0 sm:p-4 bg-[#4E3629]/45 backdrop-blur-sm">
+        <div class="bg-[#FAF5EE] w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl p-6 shadow-2xl border border-[#EDE0D1] transform transition-all max-h-[90vh] overflow-y-auto">
+            <div class="flex items-start justify-between gap-3 mb-4">
+                <div>
+                    <span id="modal-category" class="inline-block text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-full bg-[#EDE0D1] text-[#6F4E37] mb-2"></span>
+                    <h3 id="modal-title" class="font-display font-bold text-xl sm:text-2xl text-[#4E3629] leading-snug"></h3>
+                </div>
+                <button onclick="closeModal()" class="w-9 h-9 rounded-full bg-[#EDE0D1] hover:bg-[#e3d2bf] text-[#4E3629] flex items-center justify-center shrink-0 transition-colors">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div class="space-y-4">
+                <div class="bg-[#FFFFFF] p-4 rounded-2xl border border-[#EDE0D1]">
+                    <p class="text-xs font-bold uppercase tracking-wider text-[#C49A6C] mb-1">Qué incluye este plato</p>
+                    <p id="modal-includes" class="text-sm sm:text-base font-medium text-[#4E3629]"></p>
+                </div>
+
+                <div class="bg-[#F3E9DC] p-4 rounded-2xl border border-[#EDE0D1]">
+                    <p class="text-xs font-bold uppercase tracking-wider text-[#6F4E37] mb-2 flex items-center gap-1.5">
+                        <i data-lucide="sparkles" class="w-4 h-4"></i> Tips de preparación suave
+                    </p>
+                    <p id="modal-tips" class="text-sm text-[#4E3629]/90 leading-relaxed"></p>
+                </div>
+
+                <div id="modal-tags" class="flex flex-wrap gap-2"></div>
+
+                <button onclick="closeModal()" class="w-full bg-[#6F4E37] hover:bg-[#5d402c] text-[#FAF5EE] font-semibold py-3.5 rounded-2xl transition-all text-sm">
+                    ¡Entendido, me sirve!
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ================= BASE DE DATOS DE COMIDAS =================
+        // Reglas estrictas: CERO pescado/mariscos, CERO calabaza/zapallo, CERO legumbres/porotos/lentejas/garbanzos.
+        // Todos los Almuerzos y Cenas son platos completos (proteína magra + acompañamiento).
+        const MEALS = [
+            // --- ALMUERZOS ---
+            {
+                id: 'a1',
+                type: 'Almuerzo',
+                name: 'Pollo a la plancha con arroz blanco y zanahoria hervida',
+                includes: 'Pechuga de pollo sin piel + arroz blanco bien cocido + zanahoria hervida en rodajas.',
+                tags: ['Plato completo', 'Muy suave'],
+                tips: 'Cocinalo con apenas unas gotitas de agua o un hilo mínimo de aceite en sartén antiadherente. Poco condimento (solo una pizca de sal). El arroz bien cocido es el mejor amigo de la panza.'
+            },
+            {
+                id: 'a2',
+                type: 'Almuerzo',
+                name: 'Churrasco magro con puré de papa al agua',
+                includes: 'Churrasco magro bien cocido + puré de papa cremoso hecho con agua tibia (sin manteca pesada).',
+                tags: ['Plato completo', 'Clásico'],
+                tips: 'Sacale toda la grasa visible antes de cocinarlo. Para que el puré quede suave sin manteca ni crema, pisalo bien con agua de la cocción o un poquito de leche deslactosada si la tolerás.'
+            },
+            {
+                id: 'a3',
+                type: 'Almuerzo',
+                name: 'Milanesa de pollo al horno con puré de papa',
+                includes: 'Milanesa de pollo al horno (sin fritura) + puré de papa suave al agua.',
+                tags: ['Plato completo', 'Rico y seguro'],
+                tips: 'Cocinala en placa apenas aceitada o con papel manteca en el horno para que quede doradita sin absorber grasa. Evitá exprimirle limón encima si estás con acidez.'
+            },
+            {
+                id: 'a4',
+                type: 'Almuerzo',
+                name: 'Pollo al horno con papas en cubos y arroz',
+                includes: 'Presa de pollo sin piel al horno + papas en cubos tiernas + porción de arroz blanco.',
+                tags: ['Plato completo', 'Muy suave'],
+                tips: 'Cocinalo tapado con papel aluminio los primeros minutos para que el pollo quede jugoso sin secarse y sin necesidad de agregarle aceite extra ni caldos fuertes.'
+            },
+            {
+                id: 'a5',
+                type: 'Almuerzo',
+                name: 'Bife magro bien cocido con fideos finos',
+                includes: 'Bife de carne magra + fideos finos blancos al natural (con un hilo mínimo de aceite suave).',
+                tags: ['Plato completo', 'Rápido'],
+                tips: 'Ideal para días de poco tiempo. Evitá queso rallado en exceso y pimienta. Un chorrito muy pequeño de aceite de oliva suave al servir les da buen sabor sin irritar.'
+            },
+            // --- CENAS ---
+            {
+                id: 'c1',
+                type: 'Cena',
+                name: 'Fideos finos con pechuga desmenuzada',
+                includes: 'Fideos finos bien cocidos + pechuga de pollo hervida y desmenuzada + hilo de aceite suave.',
+                tags: ['Plato completo', 'Muy suave', 'Ideal noche'],
+                tips: 'Es uno de los platos más gentiles para cenar sin acidez nocturna. Podés usar un poquito del agua de cocción del pollo para que no quede seco.'
+            },
+            {
+                id: 'c2',
+                type: 'Cena',
+                name: 'Pastel de papa liviano con carne picada magra',
+                includes: 'Carne picada magra cocida sin fritura + capa de puré de papa al agua.',
+                tags: ['Plato completo', 'Hogareño'],
+                tips: 'Rehogá la carne en su propio jugo (o con un poquito de agua), sin salsa de tomate ácida ni condimentos picantes. Una pizca de sal y listo.'
+            },
+            {
+                id: 'c3',
+                type: 'Cena',
+                name: 'Tortilla o revuelto suave de huevo con papa y tostadas',
+                includes: 'Huevos revueltos suaves + papa hervida en daditos + 1 o 2 tostadas de pan blanco.',
+                tags: ['Plato completo', 'Rápido'],
+                tips: 'Hacé el revuelto a fuego bajito sin aceite excesivo, apenas hasta que cuaje. Sumar las tostadas te da ese toque crocante y completo.'
+            },
+            {
+                id: 'c4',
+                type: 'Cena',
+                name: 'Sopa de pollo con fideos cabello de ángel y papa',
+                includes: 'Caldo suave de pollo desgrasado + fideos cabello de ángel + daditos de papa + trocitos de pollo.',
+                tags: ['Plato completo', 'Muy suave', 'Calentito'],
+                tips: 'Perfecta para días en los que la panza está hinchada o tensa. Asegurate de desgrasarla bien (sacando la capa de grasa de arriba si queda) y tomarla tibia, no hirviendo.'
+            },
+            {
+                id: 'c5',
+                type: 'Cena',
+                name: 'Milanesa de carne al horno con arroz blanco',
+                includes: 'Milanesa de carne magra al horno + arroz blanco bien cocido.',
+                tags: ['Plato completo', 'Rico y seguro'],
+                tips: 'Cenalas al menos 2 horas antes de acostarte. Si te cuesta digerir el pan rallado de noche, probá hacer la carne simplemente a la plancha.'
+            },
+            // --- DESAYUNOS ---
+            {
+                id: 'd1',
+                type: 'Desayuno',
+                name: 'Té de manzanilla con tostadas y queso magro',
+                includes: 'Té tibio de manzanilla o tilo + tostadas de pan blanco con queso blanco magro.',
+                tags: ['Muy suave', 'Rápido'],
+                tips: 'Evitá tomar café fuerte en ayunas. Tostar un poquito el pan blanco hace que sea todavía más fácil de digerir.'
+            },
+            {
+                id: 'd2',
+                type: 'Desayuno',
+                name: 'Huevo revuelto suave sobre pan tostado',
+                includes: 'Huevo revuelto sin grasa + tostadas de pan blanco + té suave.',
+                tags: ['Completo', 'Rápido'],
+                tips: 'Cocinalo a fuego lento en sartén antiadherente. Da mucha saciedad para arrancar el día sin inflamarte.'
+            },
+            {
+                id: 'd3',
+                type: 'Desayuno',
+                name: 'Banana madura pisada con tostadas',
+                includes: 'Banana bien madura (con pintitas) pisada + tostadas o avena bien cocida en agua.',
+                tags: ['Muy suave', 'Energético'],
+                tips: 'Cuanto más madura esté la banana, más amigable es para el estómago. Si usás avena, cocinala muy bien en agua.'
+            },
+            // --- MERIENDAS ---
+            {
+                id: 'm1',
+                type: 'Merienda',
+                name: 'Galletitas de agua con queso untable y té tibio',
+                includes: 'Galletitas de agua + queso untable magro + té de manzanilla o tilo tibio.',
+                tags: ['Muy suave', 'Rápido'],
+                tips: 'Una merienda simple y salvadora cuando sentís que el estómago está delicado. Comer despacio ayuda a no tragar aire.'
+            },
+            {
+                id: 'm2',
+                type: 'Merienda',
+                name: 'Manzana en compota casera con galletitas',
+                includes: 'Manzana cocida sin cáscara (en compota tibia) + galletitas de agua o tostadas.',
+                tags: ['Muy suave', 'Hogareño'],
+                tips: 'Herví la manzana pelada en cubitos con poquita agua hasta que esté blanda. Cocida cae mil veces mejor que cruda.'
+            },
+            {
+                id: 'm3',
+                type: 'Merienda',
+                name: 'Leche deslactosada tibia con vainillas',
+                includes: 'Taza de leche light o deslactosada tibia + vainillas o tostadas de pan blanco.',
+                tags: ['Probar tolerancia', 'Hogareño'],
+                tips: 'Solo si sabés que tolerás bien los lácteos suaves. Si te da gases o hinchazón, cambiala por té de tilo o manzanilla.'
+            }
+        ];
+
+        // ================= BASE DE DATOS DEL SEMÁFORO =================
+        const SEMAFORO_ITEMS = [
+            // VERDE (Seguros y amigables)
+            { name: 'Pollo sin piel', status: 'verde', note: 'A la plancha, al horno o hervido. Base segura para platos completos.' },
+            { name: 'Carne vacuna magra', status: 'verde', note: 'Churrasco, bife o carne picada magra bien cocida.' },
+            { name: 'Huevo cocido o revuelto suave', status: 'verde', note: 'Sin exceso de aceite ni manteca.' },
+            { name: 'Arroz blanco', status: 'verde', note: 'Bien cocido. Muy amigable para calmar el estómago.' },
+            { name: 'Fideos finos / blancos', status: 'verde', note: 'Bien cocidos, solos o con un hilo mínimo de aceite.' },
+            { name: 'Papa hervida o en puré', status: 'verde', note: 'Al agua, sin manteca pesada ni crema.' },
+            { name: 'Zanahoria cocida', status: 'verde', note: 'Hervida o al vapor, da color y es re suave.' },
+            { name: 'Pan blanco tostado', status: 'verde', note: 'Tostado se digiere mucho mejor que el pan fresco.' },
+            { name: 'Galletitas de agua', status: 'verde', note: 'Salvadoras para desayunos, meriendas o calmar el hambre.' },
+            { name: 'Banana madura', status: 'verde', note: 'Mejor si está bien madura (o pisada).' },
+            { name: 'Manzana cocida / compota', status: 'verde', note: 'Sin cáscara y bien blanda.' },
+            { name: 'Queso blanco magro', status: 'verde', note: 'Suave para untar en tostadas o galletitas.' },
+            { name: 'Té de manzanilla', status: 'verde', note: 'Ayuda a relajar la panza y bajar gases.' },
+            { name: 'Té de tilo', status: 'verde', note: 'Súper suave e ideal para la tarde/noche.' },
+            { name: 'Agua sin gas', status: 'verde', note: 'Tomar de a sorbitos durante todo el día.' },
+
+            { name: 'Pavo / pechuga de pavo', status: 'verde', note: 'Magro y suave; a la plancha o hervido.' },
+            { name: 'Galletitas de arroz', status: 'verde', note: 'Livianas, buena opción para picar sin pesadez.' },
+            { name: 'Gelatina sin azúcar', status: 'verde', note: 'Postre liviano que casi no cae pesado.' },
+            { name: 'Puré de zanahoria', status: 'verde', note: 'Suave y calentito, ideal para la noche.' },
+            { name: 'Fideos de arroz', status: 'verde', note: 'Bien cocidos, muy livianos para el estómago.' },
+
+            // AMARILLO (Probar en poca cantidad / según el día)
+            { name: 'Queso en fetas / muzzarella suave', status: 'amarillo', note: 'Probar en poquita cantidad si no estás con acidez.' },
+            { name: 'Leche (light o deslactosada)', status: 'amarillo', note: 'Mejor tibia. Si te inflama, evitá por unos días.' },
+            { name: 'Yogur natural', status: 'amarillo', note: 'Según tolerancia del día; mejor sin azúcar agregada.' },
+            { name: 'Palta', status: 'amarillo', note: 'Es saludable pero tiene grasa; usar poca porción.' },
+            { name: 'Tomate cocido sin piel/semillas', status: 'amarillo', note: 'Solo en poquita cantidad y bien cocido (crudo suele ser ácido).' },
+            { name: 'Aceite de oliva crudo', status: 'amarillo', note: 'Solo un hilo mínimo para dar sabor.' },
+            { name: 'Té negro', status: 'amarillo', note: 'Suave y no en ayunas si tenés gastritis.' },
+            { name: 'Papa al horno con poco aceite', status: 'amarillo', note: 'Bien tierna y sin exceso de aceite ni costra dura.' },
+            { name: 'Pan con semillas suaves', status: 'amarillo', note: 'A veces las semillas molestan si el intestino está sensible.' },
+            { name: 'Avena bien cocida', status: 'amarillo', note: 'Hacerla siempre bien cocida en agua y porción chica.' },
+            { name: 'Durazno maduro o en almíbar lavado', status: 'amarillo', note: 'Sin cáscara y lavado para sacarle el exceso de azúcar.' },
+
+            { name: 'Jamón cocido magro', status: 'amarillo', note: 'Elegir el más magro y en poca cantidad; evitar los grasosos.' },
+            { name: 'Pera madura sin cáscara', status: 'amarillo', note: 'Mejor bien madura o cocida; cruda y con cáscara puede inflamar.' },
+            { name: 'Galletitas dulces simples', status: 'amarillo', note: 'Las de vainilla suelen caer bien, pero sin relleno ni chocolate.' },
+            { name: 'Miel', status: 'amarillo', note: 'Una cucharadita en el té; el exceso puede dar gases.' },
+
+            // ROJO (Evitar - Ácidos, picantes, grasosos o disparadores)
+            { name: 'Mortadela y fiambres grasosos', status: 'rojo', note: 'Mucha grasa y sal; caen pesadísimos y dan acidez.' },
+            { name: 'Frituras y snacks grasosos', status: 'rojo', note: 'Disparan dolor, pesadez y reflujo.' },
+            { name: 'Ananá', status: 'rojo', note: 'Muy ácido y con enzimas que irritan el estómago sensible.' },
+            { name: 'Naranja, mandarina y limón', status: 'rojo', note: 'Cítricos y sus jugos empeoran la acidez y gastritis.' },
+            { name: 'Salsa de tomate muy ácida', status: 'rojo', note: 'Irritante directo de noche.' },
+            { name: 'Picante, pimienta y ají', status: 'rojo', note: 'Inflaman la mucosa gástrica e intestinal.' },
+            { name: 'Café fuerte en ayunas', status: 'rojo', note: 'Aumenta muchísimo la acidez.' },
+            { name: 'Bebidas con gas / refrescos', status: 'rojo', note: 'Hinchan la panza y empeoran el reflujo.' },
+            { name: 'Alcohol', status: 'rojo', note: 'Irrita fuerte el estómago.' },
+            { name: 'Crema de leche y manteca en exceso', status: 'rojo', note: 'Grasa pesada difícil de digerir.' },
+            { name: 'Chocolates muy pesados', status: 'rojo', note: 'Combinación de grasa y cafeína que da acidez nocturna.' },
+            { name: 'Comidas muy condimentadas', status: 'rojo', note: 'Caldos fuertes, cubitos, ajo/cebolla en exceso.' },
+            { name: 'Pizza y comida rápida', status: 'rojo', note: 'Grasa, sal y salsas ácidas juntas: combinación difícil de digerir.' },
+            { name: 'Mayonesa y salsas cremosas', status: 'rojo', note: 'Muy grasosas; empeoran la pesadez y el reflujo.' },
+            { name: 'Vinagre y encurtidos', status: 'rojo', note: 'Ácidos que irritan el estómago sensible.' },
+            { name: 'Helados y postres cremosos', status: 'rojo', note: 'Grasa y azúcar en exceso, sobre todo de noche.' },
+            { name: 'Mate muy cargado y energizantes', status: 'rojo', note: 'La cafeína y el calor fuerte aumentan la acidez.' }
+        ];
+
+        const norm = s => String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
+
+        // ================= ESTADO DE LA APP =================
+        let currentTab = 'inicio';
+        let currentCatalogFilter = 'Todos';
+        let currentSemaforoFilter = 'todos';
+
+        // ================= NAVEGACIÓN =================
+        function switchTab(tab) {
+            currentTab = tab;
+            const views = ['inicio', 'catalogo', 'semaforo', 'guia'];
+            views.forEach(v => {
+                const el = document.getElementById(`view-${v}`);
+                if (v === tab) el.classList.remove('hidden');
+                else el.classList.add('hidden');
+            });
+
+            // Desktop nav styling
+            document.querySelectorAll('.desktop-nav-btn').forEach(btn => {
+                if (btn.dataset.nav === tab) {
+                    btn.className = 'desktop-nav-btn px-4 py-2 rounded-xl text-sm font-semibold transition-all flex items-center gap-2 bg-[#FFFFFF] text-[#4E3629] shadow-sm';
+                } else {
+                    btn.className = 'desktop-nav-btn px-4 py-2 rounded-xl text-sm font-semibold transition-all flex items-center gap-2 text-[#6F4E37] hover:bg-[#EDE0D1]/60';
+                }
+            });
+
+            // Mobile nav styling
+            document.querySelectorAll('.mob-nav-btn').forEach(btn => {
+                if (btn.dataset.mobNav === tab) {
+                    btn.classList.add('tab-active');
+                    btn.classList.remove('text-[#6F4E37]/70');
+                    btn.classList.add('text-[#6F4E37]');
+                } else {
+                    btn.classList.remove('tab-active');
+                    btn.classList.add('text-[#6F4E37]/70');
+                    btn.classList.remove('text-[#6F4E37]');
+                }
+            });
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function jumpToSemaforo(color) {
+            switchTab('semaforo');
+            setSemaforoFilter(color);
+        }
+
+        // ================= INICIO: MENÚ DEL DÍA =================
+        function getRandomMeal(type) {
+            const list = MEALS.filter(m => m.type === type);
+            return list[Math.floor(Math.random() * list.length)];
+        }
+
+        function generateDailyMenu() {
+            const menu = [
+                getRandomMeal('Desayuno'),
+                getRandomMeal('Almuerzo'),
+                getRandomMeal('Merienda'),
+                getRandomMeal('Cena')
+            ];
+
+            const grid = document.getElementById('daily-menu-grid');
+            grid.innerHTML = menu.map(meal => `
+                <button onclick="openModal('${meal.id}')" class="text-left bg-[#FFFFFF] hover:bg-[#F3E9DC]/50 border border-[#EDE0D1] rounded-3xl p-5 shadow-sm transition-all active:scale-[0.99] flex flex-col justify-between gap-3 group">
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#F3E9DC] text-[#6F4E37]">${meal.type}</span>
+                            <i data-lucide="chevron-right" class="w-4 h-4 text-[#C49A6C] group-hover:translate-x-0.5 transition-transform"></i>
+                        </div>
+                        <h4 class="font-display font-bold text-base text-[#4E3629] leading-snug mb-1.5">${meal.name}</h4>
+                        <p class="text-xs text-[#6F4E37]/80 line-clamp-2">${meal.includes}</p>
+                    </div>
+                    <div class="flex flex-wrap gap-1.5">
+                        ${meal.tags.map(t => `<span class="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-[#EDE0D1]/70 text-[#4E3629]">${t}</span>`).join('')}
+                    </div>
+                </button>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        function openRandomCompleteDish() {
+            const completos = MEALS.filter(m => m.type === 'Almuerzo' || m.type === 'Cena');
+            const pick = completos[Math.floor(Math.random() * completos.length)];
+            openModal(pick.id);
+        }
+
+        // ================= CATÁLOGO =================
+        function setCatalogFilter(cat) {
+            currentCatalogFilter = cat;
+            document.querySelectorAll('.cat-filter-btn').forEach(btn => {
+                if (btn.dataset.cat === cat) {
+                    btn.className = 'cat-filter-btn whitespace-nowrap px-4 py-2 rounded-full text-sm font-semibold bg-[#6F4E37] text-[#FAF5EE] shadow-sm transition-all';
+                } else {
+                    btn.className = 'cat-filter-btn whitespace-nowrap px-4 py-2 rounded-full text-sm font-semibold bg-[#EDE0D1] text-[#4E3629] hover:bg-[#e3d2bf] transition-all';
+                }
+            });
+            renderCatalog();
+        }
+
+        function renderCatalog() {
+            const q = norm(document.getElementById('catalog-search').value);
+            const filtered = MEALS.filter(m => {
+                const matchCat = currentCatalogFilter === 'Todos' || m.type === currentCatalogFilter;
+                const matchQ = !q || norm(m.name).includes(q) || norm(m.includes).includes(q) || m.tags.some(t => norm(t).includes(q));
+                return matchCat && matchQ;
+            });
+
+            const grid = document.getElementById('catalog-grid');
+            if (filtered.length === 0) {
+                grid.innerHTML = `<div class="col-span-full bg-[#F3E9DC] rounded-3xl p-8 text-center text-sm text-[#6F4E37]">No encontramos platos con esa búsqueda. Probá con "pollo", "arroz" o "papa".</div>`;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(meal => `
+                <button onclick="openModal('${meal.id}')" class="text-left bg-[#FFFFFF] hover:bg-[#F3E9DC]/40 border border-[#EDE0D1] rounded-3xl p-5 shadow-sm transition-all active:scale-[0.99] flex flex-col justify-between gap-3">
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#F3E9DC] text-[#6F4E37]">${meal.type}</span>
+                            <span class="text-xs font-medium text-[#C49A6C]">Ver tips</span>
+                        </div>
+                        <h4 class="font-display font-bold text-base text-[#4E3629] leading-snug mb-1.5">${meal.name}</h4>
+                        <p class="text-xs text-[#6F4E37]/80">${meal.includes}</p>
+                    </div>
+                    <div class="flex flex-wrap gap-1.5 pt-1">
+                        ${meal.tags.map(t => `<span class="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-[#EDE0D1]/80 text-[#4E3629]">${t}</span>`).join('')}
+                    </div>
+                </button>
+            `).join('');
+        }
+
+        // ================= SEMÁFORO =================
+        function setSemaforoFilter(color) {
+            currentSemaforoFilter = color;
+            const resetBtn = document.getElementById('semaforo-reset-btn');
+            if (color === 'todos') resetBtn.classList.add('hidden');
+            else resetBtn.classList.remove('hidden');
+
+            document.querySelectorAll('.sem-btn').forEach(btn => {
+                if (btn.dataset.sem === color) {
+                    btn.classList.add('border-[#4E3629]', 'scale-[1.02]');
+                    btn.classList.remove('border-transparent');
+                } else {
+                    btn.classList.remove('border-[#4E3629]', 'scale-[1.02]');
+                    btn.classList.add('border-transparent');
+                }
+            });
+            renderSemaforo();
+        }
+
+        function renderSemaforo() {
+            const q = norm(document.getElementById('semaforo-search').value);
+            const filtered = SEMAFORO_ITEMS.filter(item => {
+                const matchColor = currentSemaforoFilter === 'todos' || item.status === currentSemaforoFilter;
+                const matchQ = !q || norm(item.name).includes(q) || norm(item.note).includes(q);
+                return matchColor && matchQ;
+            });
+
+            document.getElementById('semaforo-count').textContent = `${filtered.length} alimentos mostrados`;
+
+            const list = document.getElementById('semaforo-list');
+            if (filtered.length === 0) {
+                list.innerHTML = `<div class="col-span-full bg-[#F3E9DC] rounded-3xl p-8 text-center text-sm text-[#6F4E37]">No está en la lista. Recordá evitar cosas ácidas, picantes o grasosas si dudás.</div>`;
+                return;
+            }
+
+            const styles = {
+                verde: { bg: 'bg-[#E6F4EA]', text: 'text-[#2D6A4F]', dot: 'bg-[#40916C]', label: 'Seguro' },
+                amarillo: { bg: 'bg-[#FEF7E0]', text: 'text-[#9A6700]', dot: 'bg-[#E9C46A]', label: 'Con cuidado' },
+                rojo: { bg: 'bg-[#FCE8E6]', text: 'text-[#9E2A2B]', dot: 'bg-[#E76F51]', label: 'Evitar' }
+            };
+
+            list.innerHTML = filtered.map(item => {
+                const s = styles[item.status];
+                return `
+                    <div class="bg-[#FFFFFF] rounded-2xl p-4 border border-[#EDE0D1] shadow-sm flex items-start gap-3">
+                        <div class="w-3.5 h-3.5 rounded-full ${s.dot} mt-1 shrink-0"></div>
+                        <div class="flex-1 min-w-0">
+                            <div class="flex items-center justify-between gap-2 mb-1">
+                                <h4 class="font-bold text-sm text-[#4E3629] leading-tight">${item.name}</h4>
+                                <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full ${s.bg} ${s.text} shrink-0">${s.label}</span>
+                            </div>
+                            <p class="text-xs text-[#6F4E37]/85 leading-relaxed">${item.note}</p>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // ================= MODAL =================
+        function openModal(id) {
+            const meal = MEALS.find(m => m.id === id);
+            if (!meal) return;
+
+            document.getElementById('modal-category').textContent = meal.type;
+            document.getElementById('modal-title').textContent = meal.name;
+            document.getElementById('modal-includes').textContent = meal.includes;
+            document.getElementById('modal-tips').textContent = meal.tips;
+            document.getElementById('modal-tags').innerHTML = meal.tags.map(t =>
+                `<span class="text-xs font-semibold px-3 py-1 rounded-full bg-[#EDE0D1] text-[#4E3629]">${t}</span>`
+            ).join('');
+
+            const modal = document.getElementById('meal-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('meal-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Cerrar modal tocando el fondo
+        document.getElementById('meal-modal').addEventListener('click', (e) => {
+            if (e.target.id === 'meal-modal') closeModal();
+        });
+
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+
+        // Inicialización
+        window.onload = () => {
+            generateDailyMenu();
+            renderCatalog();
+            renderSemaforo();
+            lucide.createIcons();
+        };
+    </script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+        }
+    </script>
+</body>
+</html>
