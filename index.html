@@ -121,6 +121,9 @@
                     <button onclick="switchTab('catalogo')" data-nav="catalogo" class="desktop-nav-btn px-4 py-2 rounded-xl text-sm font-semibold transition-all flex items-center gap-2 text-[#6F4E37] hover:bg-[#EDE0D1]/60">
                         <i data-lucide="utensils" class="w-4 h-4"></i> Catálogo
                     </button>
+                    <button onclick="switchTab('recetas')" data-nav="recetas" class="desktop-nav-btn px-4 py-2 rounded-xl text-sm font-semibold transition-all flex items-center gap-2 text-[#6F4E37] hover:bg-[#EDE0D1]/60">
+                        <i data-lucide="chef-hat" class="w-4 h-4"></i> Recetas
+                    </button>
                     <button onclick="switchTab('semaforo')" data-nav="semaforo" class="desktop-nav-btn px-4 py-2 rounded-xl text-sm font-semibold transition-all flex items-center gap-2 text-[#6F4E37] hover:bg-[#EDE0D1]/60">
                         <i data-lucide="shield-alert" class="w-4 h-4"></i> Semáforo
                     </button>
@@ -203,6 +206,14 @@
                         </button>
                     </div>
                 </div>
+            
+                <button onclick="switchTab('recetas')" class="w-full text-left bg-[#6F4E37] text-[#FAF5EE] rounded-3xl p-5 shadow-md active:scale-[0.98] transition-all flex items-center gap-4">
+                    <div class="text-4xl">🍲</div>
+                    <div>
+                        <h3 class="font-display font-bold text-lg">Recetario suave</h3>
+                        <p class="text-sm opacity-90 leading-snug">Dime qué tienes en casa o qué se te antoja y te muestro recetas livianas con paso a paso y nutrición.</p>
+                    </div>
+                </button>
             </section>
 
             <!-- ================= VISTA 2: CATÁLOGO ================= -->
@@ -366,6 +377,19 @@
                     </div>
                 </div>
             </section>
+            <!-- RECETAS -->
+            <section id="view-recetas" class="hidden space-y-5">
+                <div>
+                    <h2 class="font-display text-2xl font-bold text-[#4E3629]">Recetario suave</h2>
+                    <p class="text-sm text-[#6F4E37]/80">Dime qué tienes o qué se te antoja y te muestro recetas livianas, con paso a paso y nutrición.</p>
+                </div>
+                <input id="rc-q" type="search" placeholder="Buscar receta o ingrediente…" oninput="rcDraw()" class="w-full px-4 py-3 rounded-2xl border border-[#EDE0D1] bg-white text-[#4E3629] text-base focus:outline-none focus:ring-2 focus:ring-[#C49A6C]">
+                <div><p class="text-xs font-bold uppercase tracking-wider text-[#6F4E37] mb-2">🤤 ¿Qué se te antoja?</p><div id="rc-ant" class="flex flex-wrap gap-2"></div></div>
+                <div><p class="text-xs font-bold uppercase tracking-wider text-[#6F4E37] mb-2">🧺 ¿Qué tienes en casa?</p><div id="rc-ing" class="flex flex-wrap gap-2"></div></div>
+                <div><p class="text-xs font-bold uppercase tracking-wider text-[#6F4E37] mb-2">⏱️ Tiempo</p><div id="rc-tm" class="flex flex-wrap gap-2"></div></div>
+                <div id="rc-res" class="grid grid-cols-2 gap-3"></div>
+                <p class="text-[11px] text-center text-[#6F4E37]/70 leading-relaxed px-2">Valores nutricionales aproximados por porción, solo como referencia. Cada estómago es distinto: prueba porciones chicas y observa cómo te cae.</p>
+            </section>
 
 
             <!-- Apoyo (Ko-fi) y aviso de salud, visibles en todas las pestañas -->
@@ -394,7 +418,7 @@
 
     <!-- Navegación Inferior Fija (Estilo App Móvil) -->
     <nav class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#FFFFFF]/95 backdrop-blur-md border-t border-[#EDE0D1] px-2 pt-2 pb-safe shadow-[0_-4px_20px_rgba(78,54,41,0.06)]">
-        <div class="grid grid-cols-4 max-w-md mx-auto pb-1">
+        <div class="grid grid-cols-5 max-w-md mx-auto pb-1">
             <button onclick="switchTab('inicio')" data-mob-nav="inicio" class="mob-nav-btn tab-active flex flex-col items-center justify-center py-1 text-[#6F4E37] transition-all">
                 <div class="tab-icon-wrap w-11 h-8 rounded-full flex items-center justify-center transition-all mb-0.5">
                     <i data-lucide="home" class="w-5 h-5"></i>
@@ -406,6 +430,12 @@
                     <i data-lucide="utensils" class="w-5 h-5"></i>
                 </div>
                 <span class="text-[11px] font-semibold">Catálogo</span>
+            </button>
+            <button onclick="switchTab('recetas')" data-mob-nav="recetas" class="mob-nav-btn flex flex-col items-center justify-center py-1 text-[#6F4E37]/70 transition-all">
+                <div class="tab-icon-wrap w-11 h-8 rounded-full flex items-center justify-center transition-all mb-0.5">
+                    <i data-lucide="chef-hat" class="w-5 h-5"></i>
+                </div>
+                <span class="text-[11px] font-semibold">Recetas</span>
             </button>
             <button onclick="switchTab('semaforo')" data-mob-nav="semaforo" class="mob-nav-btn flex flex-col items-center justify-center py-1 text-[#6F4E37]/70 transition-all">
                 <div class="tab-icon-wrap w-11 h-8 rounded-full flex items-center justify-center transition-all mb-0.5">
@@ -423,6 +453,9 @@
     </nav>
 
     <!-- Modal de Detalle de Comida -->
+    <div id="recipe-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center p-0 sm:p-4 bg-[#4E3629]/45 backdrop-blur-sm" onclick="if(event.target===this)rcClose()">
+        <div id="rc-sheet" class="bg-[#FAF5EE] w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl p-6 shadow-2xl border border-[#EDE0D1] max-h-[90vh] overflow-y-auto"></div>
+    </div>
     <div id="meal-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center p-0 sm:p-4 bg-[#4E3629]/45 backdrop-blur-sm">
         <div class="bg-[#FAF5EE] w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl p-6 shadow-2xl border border-[#EDE0D1] transform transition-all max-h-[90vh] overflow-y-auto">
             <div class="flex items-start justify-between gap-3 mb-4">
@@ -669,7 +702,7 @@
         // ================= NAVEGACIÓN =================
         function switchTab(tab) {
             currentTab = tab;
-            const views = ['inicio', 'catalogo', 'semaforo', 'guia'];
+            const views = ['inicio', 'catalogo', 'recetas', 'semaforo', 'guia'];
             views.forEach(v => {
                 const el = document.getElementById(`view-${v}`);
                 if (v === tab) el.classList.remove('hidden');
@@ -876,7 +909,52 @@
             if (e.target.id === 'meal-modal') closeModal();
         });
 
-        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+const rcR=[
+{id:1,e:'🍗',n:'Pollo al horno con arroz y zanahoria',t:20,ant:['salado'],ing:['pollo','arroz','zanahoria'],l:['2 presas de pollo sin piel','1 taza de arroz','1 zanahoria','1 cdta de aceite','sal y perejil'],p:['Sazona el pollo con sal y un hilo de aceite.','Hornéalo a 180 °C unos 35 min, hasta que no quede rosado.','Hierve el arroz 15 min y la zanahoria en rodajas 10 min.','Sirve todo junto con perejil picado.'],k:[480,34,58,10,3],tip:'Quita la piel del pollo: es donde está casi toda la grasa.'},
+{id:2,e:'🍝',n:'Fideos con pollo y salsa de zanahoria',t:30,ant:['salado','pizza'],ing:['fideos','pollo','zanahoria','papa'],l:['200 g de fideos','1 pechuga','2 zanahorias','1 papa chica','sal, 1 cdta de aceite'],p:['Hierve zanahorias y papa 15 min hasta que estén blandas.','Tritúralas con un poco de su agua para hacer una salsa naranja suave.','Cocina la pechuga en trozos a la plancha, con poco aceite.','Mezcla los fideos cocidos con la salsa y el pollo.'],k:[520,32,70,9,5],tip:'Es una salsa sin tomate, así que no da acidez.'},
+{id:3,e:'🍔',n:'Hamburguesa casera al horno',t:30,ant:['hamburguesa','salado'],ing:['carne','pan','papa','huevo'],l:['150 g de carne magra picada','1 cda de pan rallado','1 pan de hamburguesa','1 papa','sal'],p:['Mezcla la carne con el pan rallado y sal, sin picante ni ajo.','Forma una hamburguesa y hornéala 12 min por lado a 200 °C.','Corta la papa en bastones y hornéala 25 min.','Arma el pan con la carne, hoja de lechuga y queso fresco.'],k:[560,35,55,20,4],tip:'Sin kétchup ni mostaza: los dos son ácidos.'},
+{id:4,e:'🍕',n:'Pizza suave sin tomate',t:25,ant:['pizza','salado'],ing:['pan','queso','pollo','zanahoria'],l:['1 pan árabe o tortilla','3 cdas de puré de zanahoria','40 g de queso fresco','pollo desmenuzado cocido','orégano suave'],p:['Unta el pan con el puré de zanahoria como salsa.','Agrega el pollo y el queso en trozos.','Hornea 10 min a 200 °C hasta que dore apenas.','Deja entibiar antes de comer.'],k:[430,30,45,13,4],tip:'El puré de zanahoria reemplaza al tomate, que suele irritar.'},
+{id:5,e:'🥔',n:'Papas crocantes al horno',t:35,ant:['crocante','frito'],ing:['papa'],l:['2 papas medianas','1 cdta de aceite','sal y un poco de orégano'],p:['Pela y corta las papas en bastones.','Hiérvelas 5 min y sécalas bien.','Mézclalas con el aceite y la sal.','Hornea a 220 °C unos 30 min, dándolas vuelta una vez.'],k:[260,5,48,5,4],tip:'Hervirlas antes hace que queden crocantes con muy poca grasa.'},
+{id:6,e:'🍗',n:'Nuggets de pollo al horno',t:30,ant:['frito','crocante','salado'],ing:['pollo','pan','huevo'],l:['1 pechuga en trozos','1 huevo batido','4 cdas de pan rallado','sal'],p:['Pasa cada trozo por el huevo y luego por el pan rallado.','Ponlos en una bandeja con papel manteca.','Hornea a 200 °C unos 20 min, dándolos vuelta a la mitad.'],k:[360,38,22,12,1],tip:'Al horno quedan crocantes sin freír, que es lo que más cae mal.'},
+{id:7,e:'🥣',n:'Sopa de pollo con arroz',t:40,ant:['salado','cremoso'],ing:['pollo','arroz','zanahoria','papa'],l:['1 pechuga','1/2 taza de arroz','1 zanahoria','1 papa','1 litro de agua, sal'],p:['Hierve el pollo con el agua 20 min y retira la espuma.','Agrega la zanahoria y la papa en cubos.','Suma el arroz y cocina 15 min más.','Desmenuza el pollo y devuélvelo a la sopa.'],k:[330,28,40,5,3],tip:'Si enfrías el caldo, puedes quitarle fácil la grasa de arriba.'},
+{id:8,e:'🥚',n:'Revuelto de huevo con espinaca',t:10,ant:['salado'],ing:['huevo','espinaca','papa'],l:['2 huevos','un puñado de espinaca','1 papa cocida','sal, 1 cdta de aceite'],p:['Cocina la espinaca 2 min en agua y escúrrela.','Bate los huevos con sal.','Cocínalos en sartén antiadherente con el aceite, a fuego bajo.','Sirve con la papa cocida en cubos.'],k:[290,17,25,13,3],tip:'A fuego bajo el huevo queda cremoso y más suave.'},
+{id:9,e:'🥣',n:'Avena cremosa con banana',t:10,ant:['dulce','cremoso'],ing:['avena','banana','manzana'],l:['1/2 taza de avena','1 taza de agua o leche sin lactosa','1 banana madura','canela suave'],p:['Cocina la avena con el líquido 5 min, revolviendo.','Aplasta media banana dentro para endulzar.','Sirve con la otra mitad en rodajas y un poco de canela.'],k:[280,8,54,4,6],tip:'Una banana bien madura endulza sin necesidad de azúcar.'},
+{id:10,e:'🥞',n:'Panqueques de banana y avena',t:15,ant:['dulce'],ing:['banana','avena','huevo'],l:['1 banana madura','1 huevo','4 cdas de avena molida','1 cdta de miel (opcional)'],p:['Aplasta la banana y mezcla con el huevo y la avena.','Cocina cucharadas de masa en sartén antiadherente, 2 min por lado.','Sirve con rodajas de banana y, si quieres, un hilo de miel.'],k:[300,12,45,8,5],tip:'No llevan harina refinada ni azúcar, y se hacen en minutos.'},
+{id:11,e:'🍎',n:'Manzana al horno con canela',t:30,ant:['dulce'],ing:['manzana','avena'],l:['1 manzana','1 cda de avena','1 cdta de miel','canela'],p:['Quita el centro de la manzana.','Rellénala con avena, miel y canela.','Hornea a 180 °C unos 25 min, hasta que esté blanda.'],k:[170,2,38,2,5],tip:'Cocida es mucho más suave que cruda, y sirve de postre.'},
+{id:12,e:'🍨',n:'Helado de banana y yogur',t:5,ant:['dulce','cremoso'],ing:['banana','yogur'],l:['1 banana congelada en rodajas','3 cdas de yogur natural'],p:['Procesa la banana congelada hasta que quede cremosa.','Agrega el yogur y mezcla un momento.','Sirve enseguida, en porción chica.'],k:[150,4,32,1,3],tip:'Va mejor en porciones chicas y no antes de acostarte.'},
+{id:13,e:'🍠',n:'Puré de batata con pavo',t:30,ant:['salado','cremoso'],ing:['batata','pavo','zanahoria'],l:['1 batata','150 g de pechuga de pavo','1 zanahoria','sal, 1 cdta de aceite'],p:['Hierve la batata y la zanahoria 20 min.','Haz un puré con un poco de su agua.','Cocina el pavo a la plancha y córtalo en tiras.','Sirve el puré con el pavo encima.'],k:[360,30,48,5,6],tip:'La batata es dulce y suave: gran acompañamiento.'}
+];
+const rcING=['pollo','pavo','carne','huevo','arroz','fideos','papa','batata','zanahoria','espinaca','avena','banana','manzana','pan','queso','yogur'];
+const rcANT=[['salado','🧂 Salado'],['dulce','🍬 Dulce'],['crocante','🥨 Crocante'],['cremoso','🥣 Cremoso'],['pizza','🍕 Pizza'],['hamburguesa','🍔 Hamburguesa'],['frito','🍟 Frito']];
+const rcTM=[[15,'≤ 15 min'],[30,'≤ 30 min']];
+
+const rcS={ant:null,ing:new Set(),tm:null};
+const rcNorm=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const rcCap=s=>s[0].toUpperCase()+s.slice(1);
+function rcChips(id,arr,isOn,fn){document.getElementById(id).innerHTML=arr.map(a=>{const [v,l]=Array.isArray(a)?a:[a,rcCap(a)];return `<button onclick="${fn}('${v}')" class="px-3 py-2 rounded-full text-sm font-medium border transition-all ${isOn(v)?'bg-[#6F4E37] text-[#FAF5EE] border-[#6F4E37]':'bg-white text-[#4E3629] border-[#EDE0D1]'}">${l}</button>`}).join('')}
+function rcSetA(v){rcS.ant=rcS.ant===v?null:v;rcDraw()}
+function rcSetI(v){rcS.ing.has(v)?rcS.ing.delete(v):rcS.ing.add(v);rcDraw()}
+function rcSetT(v){rcS.tm=rcS.tm==v?null:v;rcDraw()}
+function rcDraw(){
+ rcChips('rc-ant',rcANT,v=>rcS.ant===v,'rcSetA');rcChips('rc-ing',rcING,v=>rcS.ing.has(v),'rcSetI');rcChips('rc-tm',rcTM,v=>rcS.tm==v,'rcSetT');
+ const q=rcNorm(document.getElementById('rc-q').value.trim()),sel=[...rcS.ing];
+ let L=rcR.filter(r=>(!rcS.ant||r.ant.includes(rcS.ant))&&(!rcS.tm||r.t<=rcS.tm)&&(!q||rcNorm(r.n+' '+r.ing.join(' ')).includes(q))).map(r=>({r,have:r.ing.filter(i=>rcS.ing.has(i)),miss:r.ing.filter(i=>!rcS.ing.has(i))}));
+ if(sel.length){L=L.filter(o=>o.have.length);L.sort((a,b)=>a.miss.length-b.miss.length||b.have.length-a.have.length)}
+ document.getElementById('rc-res').innerHTML=L.length?L.map(o=>`<button onclick="rcOpen(${o.r.id})" class="text-center bg-white rounded-3xl border border-[#EDE0D1] p-4 shadow-sm active:scale-[0.97] transition-all"><div class="w-20 h-20 mx-auto mb-2 rounded-full bg-[#F3E0C2] border-4 border-white ring-2 ring-[#D9A56F] flex items-center justify-center text-4xl">${o.r.e}</div><div class="font-display font-bold text-sm text-[#4E3629] leading-snug">${o.r.n}</div><div class="text-xs text-[#6F4E37]/75 mt-1">⏱ ${o.r.t} min · ${o.r.k[0]} kcal</div>${sel.length?(o.miss.length?`<div class="text-xs font-semibold text-[#b4532f] mt-1">Te falta: ${o.miss.join(', ')}</div>`:'<div class="text-xs font-semibold text-[#40916C] mt-1">✓ Tienes todo</div>'):''}</button>`).join(''):'<p class="col-span-2 text-center text-sm text-[#6F4E37]/70 py-8">No encontré recetas con esos filtros. Prueba quitar alguno. 🤎</p>';
+}
+function rcOpen(id){
+ const r=rcR.find(x=>x.id===id),n=['kcal','Proteína','Carbos','Grasa','Fibra'],u=['','g','g','g','g'];
+ document.getElementById('rc-sheet').innerHTML=`<button onclick="rcClose()" class="float-right w-9 h-9 rounded-full bg-[#EDE0D1] text-[#4E3629]">✕</button><div class="text-center text-6xl">${r.e}</div><h3 class="font-display font-bold text-xl text-[#4E3629] text-center mt-1">${r.n}</h3><p class="text-center text-xs text-[#6F4E37]/75">⏱ ${r.t} min · 1 porción</p>
+ <div class="grid grid-cols-5 gap-1.5 my-4">${r.k.map((v,i)=>`<div class="bg-[#EDE0D1] rounded-2xl py-2 text-center text-[10px] text-[#4E3629]"><b class="block text-base">${v}${u[i]}</b>${n[i]}</div>`).join('')}</div>
+ <h4 class="font-bold text-[#6F4E37] mt-3 mb-1">🧺 Ingredientes</h4><ul class="list-disc pl-5 text-sm text-[#4E3629] space-y-1">${r.l.map(x=>`<li>${x}</li>`).join('')}</ul>
+ <h4 class="font-bold text-[#6F4E37] mt-4 mb-1">👩‍🍳 Paso a paso</h4><ol class="list-decimal pl-5 text-sm text-[#4E3629] space-y-1.5">${r.p.map(x=>`<li>${x}</li>`).join('')}</ol>
+ <div class="mt-4 bg-white border-l-4 border-[#40916C] rounded-xl p-3 text-sm text-[#4E3629]">💡 ${r.tip}</div>
+ <p class="text-[11px] text-center text-[#6F4E37]/65 mt-4">Valores estimados. Cocina con poca sal y sin picante, y come despacio. 🤎</p>`;
+ const m=document.getElementById('recipe-modal');m.classList.remove('hidden');m.classList.add('flex');
+}
+function rcClose(){const m=document.getElementById('recipe-modal');m.classList.add('hidden');m.classList.remove('flex')}
+rcDraw();
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeModal(); rcClose(); } });
 
         // Inicialización
         window.onload = () => {
